@@ -1,0 +1,34 @@
+
+import { Link, useNavigate } from "react-router-dom";
+import useAuth from "../../hooks/useAuth";
+
+const Navbar = () => {
+  const { user, isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
+
+  return (
+    <nav>
+      <Link to="/">Hashnode</Link>
+
+      {isAuthenticated ? (
+        <div>
+          <span>Welcome, {user?.name}</span>
+          <Link to="/dashboard">Dashboard</Link>
+          <button onClick={handleLogout}>Logout</button>
+        </div>
+      ) : (
+        <div>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
+        </div>
+      )}
+    </nav>
+  );
+};
+
+export default Navbar;
