@@ -2,33 +2,52 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
+
 import authRoutes from "./routes/authRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
+
 import connectDB from "./config/db.js";
-import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
+import {
+  notFound,
+  errorHandler,
+} from "./middleware/errorMiddleware.js";
 
 dotenv.config();
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
-app.use("/api/auth", authRoutes);
 
+// API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/posts", postRoutes);
+
+// Root Route
 app.get("/", (req, res) => {
   res.send("Hashnode API is running!");
 });
 
-// Error handling
+// Error Handling Middleware
 app.use(notFound);
 app.use(errorHandler);
 
+// Server Configuration
 const PORT = process.env.PORT || 5000;
 
+// Start Server
 const startServer = async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error.message);
+    process.exit(1);
+  }
 };
 
 startServer();
