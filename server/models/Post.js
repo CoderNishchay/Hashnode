@@ -35,10 +35,13 @@ const postSchema = new mongoose.Schema(
       lowercase: true,
     },
 
-    tags: {
-      type: [String],
-      default: [],
-    },
+    // References to the Tag collection
+    tags: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Tag",
+      },
+    ],
 
     author: {
       type: mongoose.Schema.Types.ObjectId,

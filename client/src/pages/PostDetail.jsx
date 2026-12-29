@@ -84,7 +84,13 @@ const PostDetail = () => {
 
           <div>
             {post.tags?.map((tag) => (
-              <span key={tag}>#{tag} </span>
+              <Link
+                key={tag._id}
+                to={`/tag/${tag.slug}`}
+                style={{ marginRight: "10px" }}
+              >
+                #{tag.name}
+              </Link>
             ))}
           </div>
         </header>

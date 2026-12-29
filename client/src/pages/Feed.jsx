@@ -19,7 +19,7 @@ const Feed = () => {
           params: search.trim() ? { search: search.trim() } : {},
         });
 
-        setPosts(response.data.posts);
+        setPosts(response.data.posts || []);
       } catch (err) {
         setError(
           err.response?.data?.message || "Unable to load posts."
@@ -96,10 +96,14 @@ const Feed = () => {
               </p>
 
               <div>
-                {post.tags.map((tag) => (
-                  <span key={tag}>
-                    #{tag}{" "}
-                  </span>
+                {post.tags?.map((tag) => (
+                  <Link
+                    key={tag._id}
+                    to={`/tag/${tag.slug}`}
+                    style={{ marginRight: "10px" }}
+                  >
+                    #{tag.name}
+                  </Link>
                 ))}
               </div>
 

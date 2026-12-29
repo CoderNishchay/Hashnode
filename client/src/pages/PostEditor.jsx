@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
@@ -25,6 +26,7 @@ const PostEditor = () => {
     const fetchPost = async () => {
       try {
         const response = await API.get("/posts/my-posts");
+
         const existingPost = response.data.posts?.find(
           (post) => post._id === id
         );
@@ -37,7 +39,11 @@ const PostEditor = () => {
         setTitle(existingPost.title || "");
         setContent(existingPost.content || "");
         setCoverImage(existingPost.coverImage || "");
-        setTags(existingPost.tags?.join(", ") || "");
+
+        // Convert Tag objects into comma-separated tag names
+        setTags(
+          existingPost.tags?.map((tag) => tag.name).join(", ") || ""
+        );
       } catch (err) {
         setError(
           err.response?.data?.message || "Unable to load this post."

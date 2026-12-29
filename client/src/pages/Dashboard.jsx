@@ -153,7 +153,9 @@ const Dashboard = () => {
 
             <p>Last updated: {formatDate(post.updatedAt)}</p>
 
-            <p>{post.tags?.map((tag) => `#${tag} `)}</p>
+            <p>
+              {post.tags?.map((tag) => `#${tag.name} `)}
+            </p>
 
             <div style={{ display: "flex", gap: "10px", marginTop: "15px" }}>
               <Link
