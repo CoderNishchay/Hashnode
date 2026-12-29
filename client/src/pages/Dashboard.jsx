@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import API from "../services/api";
 
 const Dashboard = () => {
@@ -53,12 +54,40 @@ const Dashboard = () => {
     (post) => filter === "all" || post.status === filter
   );
 
-  if (loading) return <main style={{ padding: "30px" }}>Loading dashboard...</main>;
+  if (loading) {
+    return <main style={{ padding: "30px" }}>Loading dashboard...</main>;
+  }
 
   return (
     <main style={{ maxWidth: "1000px", margin: "40px auto", padding: "20px" }}>
-      <h1>My Dashboard</h1>
-      <p>Manage your blog posts and drafts.</p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "15px",
+        }}
+      >
+        <div>
+          <h1>My Dashboard</h1>
+          <p>Manage your blog posts and drafts.</p>
+        </div>
+
+        <Link
+          to="/editor/new"
+          style={{
+            background: "#aa3bff",
+            color: "#fff",
+            padding: "12px 20px",
+            borderRadius: "7px",
+            textDecoration: "none",
+            fontWeight: "600",
+          }}
+        >
+          + Create New Post
+        </Link>
+      </div>
 
       {error && <p style={{ color: "red" }}>{error}</p>}
 
@@ -67,10 +96,12 @@ const Dashboard = () => {
           <h2>{posts.length}</h2>
           <p>Total Posts</p>
         </div>
+
         <div>
           <h2>{posts.filter((p) => p.status === "published").length}</h2>
           <p>Published</p>
         </div>
+
         <div>
           <h2>{posts.filter((p) => p.status === "draft").length}</h2>
           <p>Drafts</p>
@@ -91,7 +122,11 @@ const Dashboard = () => {
               borderRadius: "6px",
             }}
           >
-            {item === "all" ? "All Posts" : item === "published" ? "Published" : "Drafts"}
+            {item === "all"
+              ? "All Posts"
+              : item === "published"
+                ? "Published"
+                : "Drafts"}
           </button>
         ))}
       </div>
@@ -107,13 +142,47 @@ const Dashboard = () => {
               borderRadius: "8px",
               padding: "20px",
               marginBottom: "15px",
+              textAlign: "left",
             }}
           >
             <h2>{post.title}</h2>
-            <p>Status: <strong>{post.status}</strong></p>
+
+            <p>
+              Status: <strong>{post.status}</strong>
+            </p>
+
             <p>Last updated: {formatDate(post.updatedAt)}</p>
+
             <p>{post.tags?.map((tag) => `#${tag} `)}</p>
-            <button onClick={() => handleDelete(post._id)}>Delete</button>
+
+            <div style={{ display: "flex", gap: "10px", marginTop: "15px" }}>
+              <Link
+                to={`/editor/${post._id}`}
+                style={{
+                  background: "#aa3bff",
+                  color: "#fff",
+                  padding: "9px 18px",
+                  borderRadius: "6px",
+                  textDecoration: "none",
+                }}
+              >
+                Edit
+              </Link>
+
+              <button
+                onClick={() => handleDelete(post._id)}
+                style={{
+                  padding: "9px 18px",
+                  border: "1px solid #dc2626",
+                  borderRadius: "6px",
+                  background: "#fff",
+                  color: "#dc2626",
+                  cursor: "pointer",
+                }}
+              >
+                Delete
+              </button>
+            </div>
           </article>
         ))
       )}
