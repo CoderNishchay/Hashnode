@@ -5,6 +5,7 @@ import cors from "cors";
 
 import authRoutes from "./routes/authRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
+import tagRoutes from "./routes/tagRoutes.js";
 
 import connectDB from "./config/db.js";
 import {
@@ -23,6 +24,7 @@ app.use(express.json());
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/posts", postRoutes);
+app.use("/api/tags", tagRoutes);
 
 // Root Route
 app.get("/", (req, res) => {

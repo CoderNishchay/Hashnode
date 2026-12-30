@@ -15,6 +15,11 @@ const Navbar = () => {
     <nav>
       <Link to="/">Hashnode</Link>
 
+      <div>
+        <Link to="/">Home</Link>
+        <Link to="/tags">Tags</Link>
+      </div>
+
       {isAuthenticated ? (
         <div>
           <span>Welcome, {user?.name}</span>
