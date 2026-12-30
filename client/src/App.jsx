@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import PostEditor from "./pages/PostEditor";
 import Tags from "./pages/Tags";
 import TagPosts from "./pages/TagPosts";
+import Profile from "./pages/Profile";
 
 import ProtectedRoute from "./components/layout/ProtectedRoute";
 import Navbar from "./components/layout/Navbar";
@@ -24,6 +25,8 @@ function App() {
 
         <Route path="/tags" element={<Tags />} />
         <Route path="/tag/:slug" element={<TagPosts />} />
+
+        <Route path="/profile/:id" element={<Profile />} />
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
