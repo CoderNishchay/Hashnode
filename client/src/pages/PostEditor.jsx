@@ -25,7 +25,7 @@ const PostEditor = () => {
 
     const fetchPost = async () => {
       try {
-        const response = await API.get("/posts/my-posts");
+        const response = await API.get("/posts/mine");
 
         const existingPost = response.data.posts?.find(
           (post) => post._id === id
@@ -40,7 +40,6 @@ const PostEditor = () => {
         setContent(existingPost.content || "");
         setCoverImage(existingPost.coverImage || "");
 
-        // Convert Tag objects into comma-separated tag names
         setTags(
           existingPost.tags?.map((tag) => tag.name).join(", ") || ""
         );

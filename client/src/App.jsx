@@ -10,6 +10,7 @@ import PostEditor from "./pages/PostEditor";
 import Tags from "./pages/Tags";
 import TagPosts from "./pages/TagPosts";
 import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
 
 import ProtectedRoute from "./components/layout/ProtectedRoute";
 import Navbar from "./components/layout/Navbar";
@@ -35,6 +36,7 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/editor/new" element={<PostEditor />} />
           <Route path="/editor/:id" element={<PostEditor />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>

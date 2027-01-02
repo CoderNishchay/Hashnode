@@ -17,7 +17,10 @@ const router = express.Router();
 // Get all published posts
 router.get("/", getAllPosts);
 
-// Get posts of logged-in user
+// Get posts of logged-in user (PRD endpoint)
+router.get("/mine", protect, getMyPosts);
+
+// Keep the old endpoint temporarily for compatibility
 router.get("/my-posts", protect, getMyPosts);
 
 // Create a new post

@@ -87,7 +87,14 @@ const TagPosts = () => {
               <p>{post.excerpt}</p>
 
               <p>
-                By {post.author?.name || "Unknown Author"}
+                By{" "}
+                {post.author?._id ? (
+                  <Link to={`/profile/${post.author._id}`}>
+                    {post.author.name}
+                  </Link>
+                ) : (
+                  "Unknown Author"
+                )}
               </p>
 
               <div>

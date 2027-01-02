@@ -24,6 +24,7 @@ const Navbar = () => {
         <div>
           <span>Welcome, {user?.name}</span>
           <Link to="/dashboard">Dashboard</Link>
+          <Link to="/settings">Settings</Link>
           <button onClick={handleLogout}>Logout</button>
         </div>
       ) : (

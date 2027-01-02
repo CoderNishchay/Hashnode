@@ -1,7 +1,6 @@
 
 import {
   createContext,
-  useContext,
   useEffect,
   useState,
 } from "react";
@@ -80,6 +79,11 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // Update logged-in user's information
+  const updateUser = (updatedUser) => {
+    setUser(updatedUser);
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -90,6 +94,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
+        updateUser,
       }}
     >
       {children}
@@ -98,4 +103,3 @@ export const AuthProvider = ({ children }) => {
 };
 
 export default AuthContext;
-

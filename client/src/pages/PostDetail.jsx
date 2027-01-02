@@ -77,7 +77,14 @@ const PostDetail = () => {
           <h1>{post.title}</h1>
 
           <p>
-            By {post.author?.name || "Unknown Author"}
+            By{" "}
+            {post.author?._id ? (
+              <Link to={`/profile/${post.author._id}`}>
+                {post.author.name}
+              </Link>
+            ) : (
+              "Unknown Author"
+            )}
             {" · "}
             {formatDate(post.publishedAt)}
           </p>
