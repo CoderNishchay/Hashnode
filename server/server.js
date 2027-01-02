@@ -18,8 +18,13 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
-app.use(cors());
+// Allow local frontend and deployed frontend
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+  })
+);
+
 app.use(express.json());
 
 // API Routes

@@ -6,11 +6,35 @@ const notFound = (req, res, next) => {
 };
 
 const errorHandler = (err, req, res, next) => {
-  const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  let statusCode = res.statusCode === 200 ? 500 : res.statusCode;
+  let message = err.message || "Internal Server Error";
+
+  // Invalid MongoDB ObjectId
+  if (err.name === "CastError") {
+    statusCode = 404;
+    message = "Resource not found";
+  }
+
+  // Duplicate MongoDB field
+  if (err.code === 11000) {
+    statusCode = 409;
+    message = "This value already exists";
+  }
+
+  // Mongoose validation error
+  if (err.name === "ValidationError") {
+    statusCode = 400;
+    message = Object.values(err.errors)
+      .map((error) => error.message)
+      .join(", ");
+  }
 
   res.status(statusCode).json({
-    message: err.message,
-    stack: process.env.NODE_ENV === "production" ? null : err.stack,
+    success: false,
+    message,
+    ...(process.env.NODE_ENV !== "production" && {
+      stack: err.stack,
+    }),
   });
 };
 
