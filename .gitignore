@@ -1,11 +1,35 @@
+
+# Dependencies
 node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+client/.env
+server/.env
+client/.env.*
+server/.env.*
+!client/.env.example
+!server/.env.example
+
+# Production builds
 dist/
-.DS_Store
-.postman/
-postman/globals/
+client/dist/
 
 # Local database backups
 backups/
+server/backups/
+
+# Local utility scripts
+server/backupDatabase.js
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Postman private data
+.postman/
+postman/globals/
