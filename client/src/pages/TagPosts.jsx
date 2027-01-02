@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import API from "../services/api";
+import "./Topics.css";
 
 const TagPosts = () => {
   const { slug } = useParams();
@@ -24,7 +25,7 @@ const TagPosts = () => {
       } catch (err) {
         setError(
           err.response?.data?.message ||
-            "Unable to load articles for this tag."
+            "Unable to load articles for this topic."
         );
       } finally {
         setLoading(false);
@@ -34,84 +35,153 @@ const TagPosts = () => {
     fetchTagPosts();
   }, [slug]);
 
-  if (loading) return <p>Loading articles...</p>;
+  if (loading) {
+    return (
+      <main className="topics-page">
+        <div className="topics-message">
+          <span className="topics-spinner" />
+          Loading articles...
+        </div>
+      </main>
+    );
+  }
 
   if (error) {
     return (
-      <main>
-        <p>{error}</p>
-        <Link to="/tags">Back to Tags</Link>
+      <main className="topics-page">
+        <div className="topics-container">
+          <div className="topics-message topics-error">{error}</div>
+          <Link to="/tags" className="topics-back-link">
+            ← Back to topics
+          </Link>
+        </div>
       </main>
     );
   }
 
   return (
-    <main>
-      <Link to="/tags">← Back to Tags</Link>
+    <main className="topics-page">
+      <div className="topics-container">
+        <section className="tag-detail-hero">
+          <Link to="/tags" className="topics-back-link">
+            ← Explore all topics
+          </Link>
 
-      <h1>#{tag?.name}</h1>
-      <p>{posts.length} published articles</p>
+          <div className="topics-eyebrow">
+            <span />
+            TOPIC COLLECTION
+          </div>
 
-      {posts.length === 0 ? (
-        <p>No published articles found for this tag.</p>
-      ) : (
-        <div>
-          {posts.map((post) => (
-            <article
-              key={post._id}
-              style={{
-                padding: "16px",
-                marginBottom: "16px",
-                border: "1px solid #ddd",
-                borderRadius: "8px",
-              }}
-            >
-              {post.coverImage && (
-                <img
-                  src={post.coverImage}
-                  alt={post.title}
-                  style={{
-                    width: "100%",
-                    maxHeight: "220px",
-                    objectFit: "cover",
-                  }}
-                />
-              )}
+          <h1>
+            <span>#</span>{tag?.name || "Topic"}
+          </h1>
 
-              <h2>
-                <Link to={`/post/${post.slug}`}>
-                  {post.title}
-                </Link>
-              </h2>
+          <p>
+            Explore articles, ideas and insights from developers
+            writing about {tag?.name || "this topic"}.
+          </p>
 
-              <p>{post.excerpt}</p>
+          <div className="tag-detail-meta">
+            <span>{posts.length} ARTICLES</span>
+            <span>DEVELOPER COMMUNITY</span>
+          </div>
+        </section>
 
-              <p>
-                By{" "}
-                {post.author?._id ? (
-                  <Link to={`/profile/${post.author._id}`}>
-                    {post.author.name}
-                  </Link>
-                ) : (
-                  "Unknown Author"
-                )}
-              </p>
+        <section className="topics-content">
+          <div className="topics-section-heading">
+            <div>
+              <span className="topics-section-label">TOPIC FEED</span>
+              <h2>Latest articles</h2>
+              <p>Discover what developers are sharing.</p>
+            </div>
 
-              <div>
-                {post.tags?.map((postTag) => (
-                  <Link
-                    key={postTag._id}
-                    to={`/tag/${postTag.slug}`}
-                    style={{ marginRight: "10px" }}
-                  >
-                    #{postTag.name}
-                  </Link>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
+            <span className="topics-total">
+              {posts.length} RESULTS
+            </span>
+          </div>
+
+          {posts.length === 0 ? (
+            <div className="topics-empty">
+              <span className="topics-empty-icon">#</span>
+              <h3>No articles yet</h3>
+              <p>There are no published articles under this topic.</p>
+              <Link to="/tags" className="topics-empty-link">
+                Explore other topics ↗
+              </Link>
+            </div>
+          ) : (
+            <div className="tag-article-list">
+              {posts.map((post) => (
+                <article className="tag-article-card" key={post._id}>
+                  {post.coverImage && (
+                    <Link
+                      to={`/post/${post.slug}`}
+                      className="tag-article-cover"
+                    >
+                      <img
+                        src={post.coverImage}
+                        alt={post.title}
+                        loading="lazy"
+                      />
+                    </Link>
+                  )}
+
+                  <div className="tag-article-body">
+                    <div className="tag-article-tags">
+                      {post.tags?.map((postTag) => (
+                        <Link
+                          key={postTag._id}
+                          to={`/tag/${postTag.slug}`}
+                        >
+                          #{postTag.name}
+                        </Link>
+                      ))}
+                    </div>
+
+                    <h3>
+                      <Link to={`/post/${post.slug}`}>
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p className="tag-article-excerpt">
+                      {post.excerpt || "Read this article to explore more."}
+                    </p>
+
+                    <div className="tag-article-footer">
+                      <div className="tag-article-author">
+                        <span>
+                          {post.author?.name?.charAt(0)?.toUpperCase() || "D"}
+                        </span>
+
+                        {post.author?._id ? (
+                          <Link to={`/profile/${post.author._id}`}>
+                            {post.author.name}
+                          </Link>
+                        ) : (
+                          <span>Unknown Author</span>
+                        )}
+                      </div>
+
+                      <Link
+                        to={`/post/${post.slug}`}
+                        className="tag-article-read"
+                      >
+                        Read article ↗
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <footer className="topics-footer">
+          <span>HASHNODE / TOPIC FEED</span>
+          <span>Built for developers, by developers.</span>
+        </footer>
+      </div>
     </main>
   );
 };

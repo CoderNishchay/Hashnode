@@ -1,11 +1,19 @@
-﻿.post-editor {
+﻿
+/* =====================================
+   POST EDITOR — BASE / DARK THEME
+===================================== */
+
+.post-editor {
   width: 100%;
   max-width: 1100px;
   margin: 35px auto;
   padding: 24px;
   box-sizing: border-box;
+  color: #ededed;
   text-align: left;
 }
+
+/* Header */
 
 .editor-heading {
   display: flex;
@@ -16,19 +24,32 @@
 }
 
 .editor-heading h1 {
-  font-size: 36px;
   margin: 0 0 8px;
+  color: #fafafa;
+  font-size: 36px;
+  letter-spacing: -1px;
 }
 
 .editor-heading p {
-  color: var(--text);
+  margin: 0;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .editor-back-link {
-  color: var(--accent);
+  color: #a78bfa;
   text-decoration: none;
+  font-size: 13px;
   font-weight: 600;
+  transition: color .2s;
 }
+
+.editor-back-link:hover {
+  color: #c4b5fd;
+}
+
+/* Input fields */
 
 .editor-fields {
   display: flex;
@@ -38,33 +59,42 @@
 }
 
 .editor-fields label {
-  font-weight: 600;
-  color: var(--text-h);
   margin-top: 10px;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .editor-fields input {
   width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--text-h);
-  font: inherit;
-  font-size: 15px;
+  padding: 13px 14px;
   box-sizing: border-box;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  outline: none;
+  background: #0b0b0b;
+  color: #ededed;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.editor-fields input::placeholder {
+  color: #666;
 }
 
 .editor-fields input:focus,
 .editor-panel textarea:focus {
-  outline: 2px solid var(--accent-border);
-  border-color: var(--accent);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .13);
 }
 
 .editor-fields small {
-  color: var(--text);
-  font-size: 13px;
+  color: #888;
+  font-size: 12px;
 }
+
+/* Editor and preview workspace */
 
 .editor-workspace {
   display: grid;
@@ -76,98 +106,187 @@
 .editor-panel,
 .preview-panel {
   min-width: 0;
-  padding: 18px;
-  border: 1px solid var(--border);
+  padding: 20px;
+  border: 1px solid #262626;
   border-radius: 10px;
-  background: var(--bg);
+  background: #0a0a0a;
   box-sizing: border-box;
 }
 
 .editor-panel h2,
 .preview-panel h2 {
-  margin-bottom: 15px;
-  font-size: 20px;
+  margin: 0 0 17px;
+  color: #ededed;
+  font-size: 17px;
+  font-weight: 600;
 }
+
+/* Markdown textarea */
 
 .editor-panel textarea {
   width: 100%;
   min-height: 450px;
-  resize: vertical;
   padding: 15px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--text-h);
-  font-family: var(--mono);
-  font-size: 14px;
-  line-height: 1.7;
   box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  outline: none;
+  background: #050505;
+  color: #ededed;
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  transition: border-color .2s, box-shadow .2s;
 }
+
+.editor-panel textarea::placeholder {
+  color: #666;
+}
+
+/* Live preview */
 
 .preview-panel {
   min-height: 500px;
   overflow-wrap: anywhere;
+  color: #d4d4d4;
+  line-height: 1.8;
 }
 
-.preview-panel > :not(h2) {
-  line-height: 1.7;
+.preview-panel h1,
+.preview-panel h2,
+.preview-panel h3,
+.preview-panel h4 {
+  color: #fafafa;
+  margin-top: 22px;
+  margin-bottom: 12px;
 }
 
-.preview-placeholder {
-  color: var(--text);
-  font-style: italic;
+.preview-panel p {
+  color: #c4c4c4;
+}
+
+.preview-panel a {
+  color: #a78bfa;
 }
 
 .preview-panel img {
   max-width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
 .preview-panel pre {
   max-width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
 }
+
+.preview-panel code {
+  overflow-wrap: anywhere;
+}
+
+.preview-placeholder {
+  color: #777;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Error message */
 
 .editor-error {
   margin-bottom: 20px;
-  padding: 12px;
-  border-radius: 7px;
-  background: #fee2e2;
-  color: #b91c1c;
+  padding: 13px 15px;
+  border: 1px solid rgba(239, 100, 100, .3);
+  border-radius: 8px;
+  background: rgba(239, 100, 100, .08);
+  color: #ef8585;
+  font-size: 13px;
+  line-height: 1.6;
 }
+
+/* =====================================
+   EDITOR ACTION BUTTONS
+===================================== */
 
 .editor-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 25px;
 }
 
 .editor-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
   padding: 12px 22px;
-  border: none;
-  border-radius: 7px;
-  font: inherit;
-  font-size: 15px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition:
+    background .2s,
+    color .2s,
+    border-color .2s,
+    transform .2s;
+}
+
+.editor-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.editor-actions button:focus-visible {
+  outline: 3px solid rgba(167, 139, 250, .4);
+  outline-offset: 3px;
 }
 
 .editor-actions button:disabled {
-  opacity: 0.6;
+  opacity: .55;
   cursor: not-allowed;
+  transform: none;
 }
+
+/* Save as Draft */
 
 .draft-button {
-  background: var(--accent-bg);
-  color: var(--accent);
+  border-color: #404040 !important;
+  background: #171717 !important;
+  color: #ededed !important;
 }
+
+.draft-button:hover:not(:disabled) {
+  border-color: #737373 !important;
+  background: #262626 !important;
+}
+
+/* Publish / Save Changes */
 
 .publish-button {
-  background: var(--accent);
-  color: white;
+  border-color: #7c3aed !important;
+  background: #7c3aed !important;
+  color: #ffffff !important;
 }
 
+.publish-button:hover:not(:disabled) {
+  border-color: #6d28d9 !important;
+  background: #6d28d9 !important;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
 @media (max-width: 768px) {
+  .post-editor {
+    padding: 20px 16px;
+  }
+
   .editor-workspace {
     grid-template-columns: 1fr;
   }
@@ -191,5 +310,138 @@
 
   .editor-actions button {
     width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .post-editor {
+    margin-top: 20px;
+    padding: 16px 13px;
+  }
+
+  .editor-panel,
+  .preview-panel {
+    padding: 15px;
+  }
+
+  .editor-heading h1 {
+    font-size: 27px;
+  }
+}
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+@media (prefers-color-scheme: light) {
+
+  .post-editor {
+    color: #171717;
+  }
+
+  .editor-heading h1 {
+    color: #171717;
+  }
+
+  .editor-heading p {
+    color: #737373;
+  }
+
+  .editor-back-link {
+    color: #7c3aed;
+  }
+
+  .editor-back-link:hover {
+    color: #5b21b6;
+  }
+
+  .editor-fields label {
+    color: #404040;
+  }
+
+  .editor-fields input {
+    border-color: #d4d4d4;
+    background: #fff;
+    color: #171717;
+  }
+
+  .editor-fields input::placeholder {
+    color: #a3a3a3;
+  }
+
+  .editor-fields small {
+    color: #737373;
+  }
+
+  .editor-panel,
+  .preview-panel {
+    border-color: #e5e5e5;
+    background: #fff;
+  }
+
+  .editor-panel h2,
+  .preview-panel h2 {
+    color: #171717;
+  }
+
+  .editor-panel textarea {
+    border-color: #d4d4d4;
+    background: #fafafa;
+    color: #171717;
+  }
+
+  .editor-panel textarea::placeholder {
+    color: #a3a3a3;
+  }
+
+  .preview-panel {
+    color: #404040;
+  }
+
+  .preview-panel h1,
+  .preview-panel h2,
+  .preview-panel h3,
+  .preview-panel h4 {
+    color: #171717;
+  }
+
+  .preview-panel p {
+    color: #404040;
+  }
+
+  .preview-panel a {
+    color: #7c3aed;
+  }
+
+  .preview-placeholder {
+    color: #737373;
+  }
+
+  .editor-error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+  }
+
+  .draft-button {
+    border-color: #d4d4d4 !important;
+    background: #f5f5f5 !important;
+    color: #262626 !important;
+  }
+
+  .draft-button:hover:not(:disabled) {
+    border-color: #a3a3a3 !important;
+    background: #e5e5e5 !important;
+  }
+
+  .publish-button {
+    border-color: #7c3aed !important;
+    background: #7c3aed !important;
+    color: #fff !important;
+  }
+
+  .publish-button:hover:not(:disabled) {
+    border-color: #6d28d9 !important;
+    background: #6d28d9 !important;
   }
 }

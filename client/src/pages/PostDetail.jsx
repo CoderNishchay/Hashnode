@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import oneDark from "react-syntax-highlighter/dist/esm/styles/prism/one-dark";
 import API from "../services/api";
+import "./PostDetail.css";
 
 const PostDetail = () => {
   const { slug } = useParams();
@@ -43,100 +44,217 @@ const PostDetail = () => {
     });
   };
 
-  if (loading) return <p>Loading article...</p>;
-
-  if (error) {
+  if (loading) {
     return (
-      <main>
-        <p>{error}</p>
-        <Link to="/">Back to Home</Link>
+      <main className="post-detail-page">
+        <div className="post-detail-message">Loading article...</div>
       </main>
     );
   }
 
-  if (!post) return <p>Article not found.</p>;
+  if (error) {
+    return (
+      <main className="post-detail-page">
+        <div className="post-detail-message">
+          <h2>Unable to load article</h2>
+          <p>{error}</p>
+          <Link to="/" className="post-back-link">
+            ← Back to feed
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (!post) {
+    return (
+      <main className="post-detail-page">
+        <div className="post-detail-message">
+          <h2>Article not found</h2>
+          <Link to="/" className="post-back-link">
+            ← Back to feed
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   return (
-    <main>
-      <article>
-        <Link to="/">← Back to Feed</Link>
+    <main className="post-detail-page">
+      <div className="post-detail-container">
+        <Link to="/" className="post-back-link">
+          <span>←</span> Back to feed
+        </Link>
 
-        <header>
+        <article className="post-article">
+          <header className="post-header">
+            <div className="post-header-label">
+              <span />
+              DEVELOPER JOURNAL
+            </div>
+
+            <h1>{post.title}</h1>
+
+            {post.excerpt && (
+              <p className="post-subtitle">{post.excerpt}</p>
+            )}
+
+            <div className="post-author-row">
+              <div className="post-author-avatar">
+                {post.author?.profilePicture ? (
+                  <img
+                    src={post.author.profilePicture}
+                    alt={post.author.name || "Author"}
+                  />
+                ) : (
+                  post.author?.name?.charAt(0)?.toUpperCase() || "D"
+                )}
+              </div>
+
+              <div className="post-author-info">
+                {post.author?._id ? (
+                  <Link to={`/profile/${post.author._id}`}>
+                    {post.author.name}
+                  </Link>
+                ) : (
+                  <span>Unknown Author</span>
+                )}
+
+                <span>{formatDate(post.publishedAt)}</span>
+              </div>
+
+              <span className="post-published-label">
+                PUBLISHED
+              </span>
+            </div>
+
+            {post.tags?.length > 0 && (
+              <div className="post-tags">
+                {post.tags.map((tag) => (
+                  <Link
+                    key={tag._id}
+                    to={`/tag/${tag.slug}`}
+                  >
+                    #{tag.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </header>
+
           {post.coverImage && (
-            <img
-              src={post.coverImage}
-              alt={post.title}
-              style={{
-                width: "100%",
-                maxHeight: "400px",
-                objectFit: "cover",
-              }}
-            />
+            <div className="post-cover">
+              <img src={post.coverImage} alt={post.title} />
+            </div>
           )}
 
-          <h1>{post.title}</h1>
+          <div className="post-reading-layout">
+            <div className="post-reading-label">
+              <span>ARTICLE</span>
+              <span>·</span>
+              <span>HASHNODE</span>
+            </div>
 
-          <p>
-            By{" "}
-            {post.author?._id ? (
-              <Link to={`/profile/${post.author._id}`}>
-                {post.author.name}
-              </Link>
-            ) : (
-              "Unknown Author"
-            )}
-            {" · "}
-            {formatDate(post.publishedAt)}
-          </p>
+            <section className="post-content">
+              <ReactMarkdown
+                components={{
+                  pre({ children }) {
+                    const codeElement = children?.props;
+                    const className = codeElement?.className || "";
+                    const match = /language-(\w+)/.exec(className);
+                    const code = String(codeElement?.children || "");
 
-          <div>
-            {post.tags?.map((tag) => (
-              <Link
-                key={tag._id}
-                to={`/tag/${tag.slug}`}
-                style={{ marginRight: "10px" }}
+                    if (match) {
+                      return (
+                        <div className="post-code-block">
+                          <div className="post-code-header">
+                            <span />
+                            <span />
+                            <span />
+                            <small>{match[1]}</small>
+                          </div>
+
+                          <SyntaxHighlighter
+                            language={match[1]}
+                            style={oneDark}
+                            PreTag="pre"
+                            customStyle={{
+                              margin: 0,
+                              padding: "22px",
+                              borderRadius: "0 0 9px 9px",
+                              background: "#0d0d0d",
+                              textAlign: "left",
+                              overflowX: "auto",
+                              fontSize: "13px",
+                              lineHeight: "1.8",
+                            }}
+                          >
+                            {code.replace(/\n$/, "")}
+                          </SyntaxHighlighter>
+                        </div>
+                      );
+                    }
+
+                    return <pre>{children}</pre>;
+                  },
+
+                  a({ href, children }) {
+                    const isExternal = href?.startsWith("http");
+
+                    return (
+                      <a
+                        href={href}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={
+                          isExternal
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                      >
+                        {children}
+                      </a>
+                    );
+                  },
+                }}
               >
-                #{tag.name}
-              </Link>
-            ))}
+                {post.content}
+              </ReactMarkdown>
+            </section>
           </div>
-        </header>
 
-        <section>
-          <ReactMarkdown
-            components={{
-              pre({ children }) {
-                const codeElement = children?.props;
-                const className = codeElement?.className || "";
-                const match = /language-(\w+)/.exec(className);
-                const code = String(codeElement?.children || "");
+          <footer className="post-bottom">
+            <div className="post-bottom-divider" />
 
-                if (match) {
-                  return (
-                    <SyntaxHighlighter
-                      language={match[1]}
-                      style={oneDark}
-                      PreTag="pre"
-                      customStyle={{
-                        margin: "16px 0",
-                        borderRadius: "8px",
-                        textAlign: "left",
-                        overflowX: "auto",
-                      }}
-                    >
-                      {code.replace(/\n$/, "")}
-                    </SyntaxHighlighter>
-                  );
-                }
+            <p>Thanks for reading.</p>
 
-                return <pre>{children}</pre>;
-              },
-            }}
-          >
-            {post.content}
-          </ReactMarkdown>
-        </section>
-      </article>
+            <Link to="/" className="post-bottom-link">
+              Explore more articles ↗
+            </Link>
+
+            {post.author?._id && (
+              <div className="post-author-card">
+                <div className="post-author-avatar">
+                  {post.author?.profilePicture ? (
+                    <img
+                      src={post.author.profilePicture}
+                      alt={post.author.name || "Author"}
+                    />
+                  ) : (
+                    post.author?.name?.charAt(0)?.toUpperCase() || "D"
+                  )}
+                </div>
+
+                <div>
+                  <span>WRITTEN BY</span>
+                  <Link to={`/profile/${post.author._id}`}>
+                    {post.author.name}
+                  </Link>
+                </div>
+              </div>
+            )}
+          </footer>
+        </article>
+      </div>
     </main>
   );
 };
